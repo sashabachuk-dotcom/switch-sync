@@ -15,7 +15,7 @@ from astral.sun import sun
 
 TZ = ZoneInfo("Europe/Kyiv")
 LOC = LocationInfo("Rivne", "Ukraine", "Europe/Kyiv", 50.62, 26.25)
-SUNSET_DELAY_MIN = 10
+SUNSET_DELAY_MIN = 25
 OFF_HOUR = 21
 OFF_MINUTE = 30
 
