@@ -1,5 +1,5 @@
 """Приводить стан розумних вимикачів Tuya до потрібного за розкладом:
-увімкнено від (захід сонця + 10 хв) до 22:00, решту часу вимкнено.
+увімкнено від (захід сонця + 10 хв) до 21:30, решту часу вимкнено.
 Працює з одним або кількома пристроями (ID через кому в TUYA_DEVICE_ID).
 Запускається періодично, тому після відключень світла сам "наздоганяє" стан."""
 import os
@@ -12,8 +12,9 @@ from astral.sun import sun
 
 TZ = ZoneInfo("Europe/Kyiv")
 LOC = LocationInfo("Rivne", "Ukraine", "Europe/Kyiv", 50.62, 26.25)
-SUNSET_DELAY_MIN = 35
-OFF_HOUR = 21:30
+SUNSET_DELAY_MIN = 10
+OFF_HOUR = 21
+OFF_MINUTE = 30
 
 DEVICE_IDS = [d.strip() for d in os.environ["TUYA_DEVICE_ID"].split(",") if d.strip()]
 SWITCH_CODE = os.environ.get("TUYA_SWITCH_CODE", "")  # якщо порожньо, шукаємо автоматично
@@ -29,7 +30,7 @@ cloud = tinytuya.Cloud(
 def should_be_on(now: dt.datetime) -> bool:
     sunset = sun(LOC.observer, date=now.date(), tzinfo=TZ)["sunset"]
     on_at = sunset + dt.timedelta(minutes=SUNSET_DELAY_MIN)
-    off_at = now.replace(hour=OFF_HOUR, minute=0, second=0, microsecond=0)
+    off_at = now.replace(hour=OFF_HOUR, minute=OFF_MINUTE, second=0, microsecond=0)
     return on_at <= now < off_at
 
 
